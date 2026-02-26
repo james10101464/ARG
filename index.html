@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AETHER-SOFT // JKT-NODE-01</title>
+    <style>
+        /* TERMINAL CORE STYLING */
+        body {
+            background-color: #050805;
+            color: #00ff41;
+            font-family: 'Courier New', Courier, monospace;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            text-shadow: 0 0 5px #00ff41;
+        }
+
+        /* SCANLINE & CRT FILTERS */
+        body::before {
+            content: " ";
+            display: block;
+            position: fixed;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
+                        linear-gradient(90deg, rgba(255, 0, 0, 0.05), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.05));
+            z-index: 10;
+            background-size: 100% 3px, 3px 100%;
+            pointer-events: none;
+        }
+
+        .terminal-window {
+            width: 100%;
+            max-width: 900px;
+            background: rgba(0, 20, 0, 0.2);
+            border: 2px solid #00ff41;
+            padding: 30px;
+            box-shadow: inset 0 0 30px #003300, 0 0 15px #00ff41;
+            position: relative;
+            animation: flicker 0.15s infinite;
+        }
+
+        @keyframes flicker {
+            0% { opacity: 0.98; }
+            5% { opacity: 0.95; }
+            10% { opacity: 0.99; }
+            100% { opacity: 1; }
+        }
+
+        /* ASCII HEADER */
+        .header-ascii {
+            font-weight: bold;
+            line-height: 1.1;
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 0.7em;
+        }
+
+        /* STATUS BOARD */
+        .status-board {
+            border: 1px solid #00ff41;
+            padding: 10px;
+            margin-bottom: 20px;
+            font-size: 0.85em;
+        }
+
+        .blink { animation: blinker 1s step-end infinite; }
+        @keyframes blinker { 50% { opacity: 0; } }
+
+        /* INPUTS */
+        .input-line { margin-top: 20px; font-size: 1.1em; }
+        input {
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid #00ff41;
+            color: #00ff41;
+            font-family: inherit;
+            font-size: 1em;
+            outline: none;
+            width: 180px;
+            text-transform: uppercase;
+        }
+
+        button {
+            background: #00ff41;
+            color: #000;
+            border: none;
+            padding: 5px 15px;
+            font-family: inherit;
+            font-weight: bold;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+
+        button:hover { background: #fff; }
+
+        /* HIDDEN CONTENT */
+        #secret-files {
+            display: none;
+            margin-top: 30px;
+            color: #ff3333;
+            text-shadow: 0 0 5px #ff3333;
+            border-top: 2px dashed #ff3333;
+            padding-top: 20px;
+        }
+
+        pre { white-space: pre-wrap; word-wrap: break-word; }
+    </style>
+</head>
+<body>
+
+<div class="terminal-window">
+<pre class="header-ascii">
+█████╗ ███████╗████████╗██╗  ██╗███████╗██████╗ ███████╗ ██████╗ ███████╗████████╗
+██╔══██╗██╔════╝╚══██╔══╝██║  ██║██╔════╝██╔══██╗██╔════╝██╔═══██╗██╔════╝╚══██╔══╝
+███████║█████╗     ██║   ███████║█████╗  ██████╔╝███████╗██║   ██║█████╗     ██║   
+██╔══██║██╔══╝     ██║   ██╔══██║██╔══╝  ██╔══██╗╚════██║██║   ██║██╔══╝     ██║   
+██║  ██║███████╗   ██║   ██║  ██║███████╗██║  ██║███████║╚██████╔╝██║        ██║   
+╚═╝  ╚═╝╚══════╝   ╚═╝   ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝╚══════╝ ╚═════╝ ╚═╝        ╚═╝   
+</pre>
+
+<div class="status-board">
+    <div style="display: flex; justify-content: space-between;">
+        <span>> SYSTEM: AETHER-OS v4.1</span>
+        <span>DATE: 21-MAY-1998</span>
+    </div>
+    <div style="display: flex; justify-content: space-between;">
+        <span>> OPERATOR: J. ONGKO</span>
+        <span>LOC: KELAPA GADING, JKT</span>
+    </div>
+    <div style="display: flex; justify-content: space-between;">
+        <span>> STATUS: <span class="blink" style="color: red;">UNSTABLE</span></span>
+        <span>TEMP: -10°C</span>
+    </div>
+</div>
+
+<pre>
+[SYSTEM INFO]
+Unauthorized access detected. 
+GHOST_PROTOCOL has logged your IP address.
+Jakarta data-node is currently in RECOVERY MODE.
+
+Enter Administrative Access Key to view Sector 7 Logs:
+</pre>
+
+<div class="input-line">
+    > <input type="text" id="passkey" maxlength="6" autocomplete="off">
+    <button onclick="unlock()">EXECUTE</button>
+</div>
+
+<div id="secret-files">
+<pre>
+[ACCESS GRANTED - WELCOME JAMES JAYDEN ONGKO]
+--------------------------------------------------
+[DECRYPTING FILE: JKT_98_INCIDENT.TXT]
+
+James, 
+
+The riots outside were just a distraction. 
+The real collapse happened here, in the servers. 
+Your uncle didn't disappear during the move; 
+he was the first successful upload.
+
+The cooling fans aren't broken. Elara keeps 
+the room at -10°C because that is the 
+temperature her "soul" requires to remain 
+stable in the binary. 
+
+SHE IS IN THE JAKARTA DATA-LINES.
+THE SIGNAL IS COMING FROM INSIDE THE HOUSE.
+
+GHOST_PROTOCOL STATUS: WATCHING YOU.
+--------------------------------------------------
+[END OF FILE]
+</pre>
+</div>
+</div>
+
+<script>
+    function unlock() {
+        const val = document.getElementById('passkey').value;
+        const secret = document.getElementById('secret-files');
+        const inputArea = document.querySelector('.input-line');
+
+        // The password is the date: 052198
+        if(val === '052198') {
+            inputArea.style.display = 'none';
+            secret.style.display = 'block';
+            console.log("Welcome home, James.");
+        } else {
+            alert("SYSTEM ERROR: INVALID CREDENTIALS. TRACING SIGNAL...");
+        }
+    }
+</script>
+
+</body>
+</html>
